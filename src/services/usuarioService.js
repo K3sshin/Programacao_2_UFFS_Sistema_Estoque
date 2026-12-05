@@ -116,8 +116,8 @@ async function validarDados(dados) {
     }
 }
 
-async function listarTodos() {
-    return await usuarioRepository.listarTodos();
+async function listarTodos(query = {}) {
+    return await usuarioRepository.listarTodos(query);
 }
 
 async function buscarPorId(id) {

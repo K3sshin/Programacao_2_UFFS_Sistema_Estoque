@@ -5,6 +5,8 @@ const produtoRoute = require('./routes/produtoRoute');
 const setorRoute = require('./routes/setorRoute');
 const usuarioRoute = require('./routes/usuarioRoute');
 const authRoute = require('./routes/authRoute');
+const estoqueRoute = require('./routes/estoqueRoute');
+const dashboardRoute = require('./routes/dashboardRoute');
 
 const { autenticar, autorizar } =
     require('./middlewares/authMiddleware');
@@ -46,6 +48,19 @@ app.use(
     autenticar,
     autorizar('administrador'),
     usuarioRoute
+);
+
+app.use(
+    '/estoque',
+    autenticar,
+    autorizar('administrador', 'suporte', 'tecnico'),
+    estoqueRoute
+);
+
+app.use(
+    '/dashboard',
+    autenticar,
+    dashboardRoute
 );
 
 module.exports = app;

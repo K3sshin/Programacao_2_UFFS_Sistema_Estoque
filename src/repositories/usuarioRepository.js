@@ -1,3 +1,4 @@
+const { montarFiltros } = require('../utils/filtros');
 const Usuario = require('../models/usuario');
 const Setor = require('../models/setor');
 
@@ -7,10 +8,29 @@ const incluirSetor = {
     attributes: ['id_setor', 'nome']
 };
 
-async function listarTodos() {
+async function listarTodos(query = {}) {
+
+    const filtros = montarFiltros(
+        query,
+        ['nome', 'login'],
+        [
+            'id_usuario',
+            'nome',
+            'login',
+            'tipo_acesso'
+        ],
+        'nome'
+    );
+
     return await Usuario.findAll({
-        include: [incluirSetor],
-        order: [['nome', 'ASC']]
+        ...filtros,
+        include: [
+            {
+                model: Setor,
+                as: 'setor',
+                attributes: ['id_setor', 'nome']
+            }
+        ]
     });
 }
 

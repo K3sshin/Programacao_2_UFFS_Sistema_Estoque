@@ -95,8 +95,8 @@ function validarDados(dados) {
     dados.modelo = dados.modelo.trim();
 }
 
-async function listarTodos() {
-    return await produtoRepository.listarTodos();
+async function listarTodos(query = {}) {
+    return await produtoRepository.listarTodos(query);
 }
 
 async function buscarPorId(id) {

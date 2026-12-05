@@ -40,11 +40,13 @@ function tratarErro(error, res) {
 
 async function listarTodos(req, res) {
     try {
-        const clientes = await clienteService.listarTodos();
+        const clientes = await clienteService.listarTodos(req.query);
 
         return res.status(200).json(clientes);
 
     } catch (error) {
+        console.error(error);
+
         return tratarErro(error, res);
     }
 }

@@ -78,8 +78,8 @@ function validarDados(dados) {
     }
 }
 
-async function listarTodos() {
-    return await clienteRepository.listarTodos();
+async function listarTodos(query = {}) {
+    return await clienteRepository.listarTodos(query);
 }
 
 async function buscarPorId(id) {

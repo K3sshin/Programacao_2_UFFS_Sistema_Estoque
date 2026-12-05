@@ -1,7 +1,16 @@
 const Cliente = require('../models/cliente');
+const { montarFiltros } = require('../utils/filtros');
 
-async function listarTodos() {
-    return await Cliente.findAll();
+async function listarTodos(query = {}) {
+
+    const filtros = montarFiltros(
+        query,
+        ['nome', 'cpf'],
+        ['id_cliente', 'nome', 'cpf'],
+        'nome'
+    );
+
+    return await Cliente.findAll(filtros);
 }
 
 async function buscarPorId(id) {

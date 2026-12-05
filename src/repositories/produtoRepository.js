@@ -1,7 +1,22 @@
+const { montarFiltros } = require('../utils/filtros');
 const Produto = require('../models/produto');
 
-async function listarTodos() {
-    return await Produto.findAll();
+async function listarTodos(query = {}) {
+
+    const filtros = montarFiltros(
+        query,
+        ['marca', 'modelo'],
+        [
+            'id_produto',
+            'marca',
+            'modelo',
+            'valor',
+            'tipo_produto'
+        ],
+        'marca'
+    );
+
+    return await Produto.findAll(filtros);
 }
 
 async function buscarPorId(id) {

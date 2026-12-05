@@ -38,7 +38,7 @@ function tratarErro(error, res) {
 
 async function listarTodos(req, res) {
     try {
-        const produtos = await produtoService.listarTodos();
+        const produtos = await produtoService.listarTodos(req.query);
 
         return res.status(200).json(produtos);
 
