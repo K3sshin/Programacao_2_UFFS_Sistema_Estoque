@@ -4,6 +4,10 @@ const clienteRoute = require('./routes/clienteRoute');
 const produtoRoute = require('./routes/produtoRoute');
 const setorRoute = require('./routes/setorRoute');
 const usuarioRoute = require('./routes/usuarioRoute');
+const authRoute = require('./routes/authRoute');
+
+const { autenticar, autorizar } =
+    require('./middlewares/authMiddleware');
 
 const app = express();
 
@@ -15,9 +19,33 @@ app.get('/', (req, res) => {
     });
 });
 
-app.use('/clientes', clienteRoute);
-app.use('/produtos', produtoRoute);
-app.use('/setores', setorRoute);
-app.use('/usuarios', usuarioRoute);
+app.use('/auth', authRoute);
+
+app.use(
+    '/clientes',
+    autenticar,
+    autorizar('administrador', 'comercial'),
+    clienteRoute
+);
+
+app.use(
+    '/produtos',
+    autenticar,
+    produtoRoute
+);
+
+app.use(
+    '/setores',
+    autenticar,
+    autorizar('administrador'),
+    setorRoute
+);
+
+app.use(
+    '/usuarios',
+    autenticar,
+    autorizar('administrador'),
+    usuarioRoute
+);
 
 module.exports = app;
