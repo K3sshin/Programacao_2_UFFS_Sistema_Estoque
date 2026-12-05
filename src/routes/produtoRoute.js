@@ -1,16 +1,35 @@
 const express = require('express');
-const produtoController = require('../controllers/produtoController');
+
+const produtoController =
+    require('../controllers/produtoController');
+
+const { autorizar } =
+    require('../middlewares/authMiddleware');
 
 const router = express.Router();
 
-router.get('/', produtoController.listarTodos);
+const consultar = autorizar(
+    'administrador',
+    'suporte',
+    'tecnico',
+    'comercial',
+    'financeiro'
+);
 
-router.get('/:id', produtoController.buscarPorId);
+const gerenciar = autorizar(
+    'administrador',
+    'suporte',
+    'comercial'
+);
 
-router.post('/', produtoController.cadastrar);
+router.get('/', consultar, produtoController.listarTodos);
 
-router.put('/:id', produtoController.atualizar);
+router.get('/:id', consultar, produtoController.buscarPorId);
 
-router.delete('/:id', produtoController.excluir);
+router.post('/', gerenciar, produtoController.cadastrar);
+
+router.put('/:id', gerenciar, produtoController.atualizar);
+
+router.delete('/:id', gerenciar, produtoController.excluir);
 
 module.exports = router;
