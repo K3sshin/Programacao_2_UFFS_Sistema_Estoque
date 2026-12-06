@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Gerenciamento de Estoque</title>
+  <link rel="stylesheet" href="/sistema/css/style.css">
+  <script src="/sistema/js/api.js" defer></script>
+  <script src="/sistema/js/app.js" defer></script>
+</head>
+<body>
+  <section id="telaLogin" class="tela-login">
+    <div class="login-card">
+      <div class="logo">SE</div>
+      <h1>Sistema de Estoque</h1>
+      <p class="muted">Gerenciamento de equipamentos e cadastros</p>
+      <form id="formLogin">
+        <label for="login">Login</label>
+        <input id="login" autocomplete="username" required maxlength="100" placeholder="Seu login">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required placeholder="Sua senha">
+        <button id="botaoLogin" type="submit">Entrar</button>
+        <p id="erroLogin" role="alert" class="erro"></p>
+      </form>
+    </div>
+  </section>
+  <section id="telaSistema" class="sistema" hidden>
+    <aside class="sidebar">
+      <div class="marca"><div class="logo pequeno">SE</div><div><strong>Estoque</strong><small>Gestão de equipamentos</small></div></div>
+      <div class="perfil"><div id="avatar" class="avatar">U</div><strong id="nomeUsuario"></strong><span id="perfilUsuario"></span></div>
+      <nav id="menu" aria-label="Menu principal">
+        <button data-pagina="dashboard">Dashboard</button>
+        <button data-pagina="clientes">Clientes</button>
+        <button data-pagina="produtos">Produtos</button>
+        <button data-pagina="usuarios">Colaboradores</button>
+        <button data-pagina="estoque">Estoque</button>
+      </nav>
+      <button id="botaoSair" class="botao-sair">Sair do sistema</button>
+    </aside>
+    <main class="principal">
+      <header class="cabecalho"><div><p class="eyebrow">SISTEMA DE GESTÃO</p><h1 id="tituloPagina">Dashboard</h1></div><span id="dataAtual" class="muted"></span></header>
+      <p id="aviso" role="status" hidden></p>
+      <div id="conteudo" aria-busy="false"></div>
+    </main>
+  </section>
+  <dialog id="dialogo">
+    <div class="dialogo-cabecalho"><h2 id="tituloDialogo"></h2><button id="fecharDialogo" type="button" class="secundario" aria-label="Fechar">Fechar</button></div>
+    <form id="formRegistro">
+      <div id="camposRegistro" class="campos"></div>
+      <p id="erroRegistro" class="erro" role="alert"></p>
+      <div class="acoes-form"><button id="cancelarRegistro" type="button" class="secundario">Cancelar</button><button id="salvarRegistro" type="submit">Salvar</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

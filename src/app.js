@@ -7,6 +7,7 @@ const usuarioRoute = require('./routes/usuarioRoute');
 const authRoute = require('./routes/authRoute');
 const estoqueRoute = require('./routes/estoqueRoute');
 const dashboardRoute = require('./routes/dashboardRoute');
+const path = require('path');
 
 const { autenticar, autorizar } =
     require('./middlewares/authMiddleware');
@@ -14,6 +15,13 @@ const { autenticar, autorizar } =
 const app = express();
 
 app.use(express.json());
+
+app.use(
+    '/sistema',
+    express.static(
+        path.join(__dirname, '..', 'public')
+    )
+);
 
 app.get('/', (req, res) => {
     res.json({
